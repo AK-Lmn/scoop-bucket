@@ -1,17 +1,17 @@
 {
-  "version": "1.4.68",
+  "version": "1.4.86",
   "description": "Run your whole app locally with one command",
   "homepage": "https://flisk.sh",
   "license": "MIT",
   "architecture": {
     "64bit": {
       "url": [
-        "https://github.com/flisk-sh/releases/releases/download/v1.4.68/flisk-windows-amd64.exe#/flisk.exe",
-        "https://github.com/flisk-sh/releases/releases/download/v1.4.68/flisk-cli-engine.tar.gz"
+        "https://github.com/flisk-sh/releases/releases/download/v1.4.86/flisk-windows-amd64.exe#/flisk.exe",
+        "https://github.com/flisk-sh/releases/releases/download/v1.4.86/flisk-cli-engine.tar.gz"
       ],
       "hash": [
-        "6de1ed622378d31d100ea18777d0cc17e88c911d46bfd1290e41a5318a80dfb7",
-        "de6b4c0f67b0a4b8b2260f19ebeba6bcf23e833b56745f72bcd5e15eb025c884"
+        "7084a868e20c9cda4771b9f590e20bbbb645a518b36b5571d07011ee18108592",
+        "6bff9b09fd02f5c60ebcb60bfc175f0caee4e7eae852615db6bacba26dda6ae2"
       ]
     }
   },
