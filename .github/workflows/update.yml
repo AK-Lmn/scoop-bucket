@@ -37,7 +37,7 @@ jobs:
         run: |
           # A delayed or repeated notification may name an older release, so the
           # tag is only used when it is still the latest one. Otherwise publish latest.
-          latest="$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/flisk-sh/releases/releases/latest)"
+          latest="$(curl --proto '=https' --tlsv1.2 -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/flisk-sh/releases/releases/latest)"
           latest="${latest##*/}"
           if [[ -n "$RELEASE_TAG" && "$RELEASE_TAG" != "$latest" ]]; then
             echo "::notice::Ignoring stale release notification $RELEASE_TAG; latest is $latest"
