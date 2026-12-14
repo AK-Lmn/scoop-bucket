@@ -7,7 +7,9 @@ const workflow = readFileSync(new URL('../.github/workflows/update.yml', import.
 test('manifest updater accepts release notifications and tests idempotency', () => {
   assert.match(workflow, /repository_dispatch:\s*\r?\n\s+types:\s*\[flisk-release-published\]/);
   assert.match(workflow, /RELEASE_TAG:\s*\$\{\{ github\.event\.client_payload\.tag \}\}/);
-  assert.match(workflow, /scripts\/update-manifest\.sh "\$RELEASE_TAG"/);
+  assert.match(workflow, /"\$RELEASE_TAG" != "\$latest"/);
+  assert.match(workflow, /scripts\/update-manifest\.sh "\$latest"/);
+  assert.doesNotMatch(workflow, /scripts\/update-manifest\.sh "\$RELEASE_TAG"/);
   assert.match(workflow, /scripts\/update-manifest\.sh "v\$version"/);
   assert.match(workflow, /cmp --silent .* bucket\/flisk\.json/);
 });
@@ -18,5 +20,7 @@ test('manifest publisher opens a signed-off pull request and merges it after req
   assert.match(workflow, /gh pr create/);
   assert.match(workflow, /gh pr checks .*--required --watch/);
   assert.match(workflow, /gh pr merge .*--squash/);
+  assert.match(workflow, /gh pr list .*--head automation\/update-flisk-manifest /);
+  assert.doesNotMatch(workflow, /--head "\$GITHUB_REPOSITORY_OWNER:/);
   assert.doesNotMatch(workflow, /git push\s*$/m);
 });
